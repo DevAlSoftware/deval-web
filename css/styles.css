@@ -1,0 +1,27 @@
+:root { --bg: #090D16; --surface: #111827; --primary: #38BDF8; --gold: #EAB308; --text: #F8FAFC; --muted: #94A3B8; --border: #1E293B; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header { padding: 20px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand img { height: 54px; width: 54px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(234, 179, 8, 0.3); }
+.brand-text { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; color: var(--text); }
+.brand-text span { color: var(--primary); }
+.hero { padding: 85px 0 65px; text-align: center; }
+.badge { background: rgba(234, 179, 8, 0.1); color: var(--gold); padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-bottom: 22px; border: 1px solid rgba(234, 179, 8, 0.35); }
+.hero h1 { font-size: 2.9rem; margin-bottom: 20px; line-height: 1.15; max-width: 860px; margin-left: auto; margin-right: auto; }
+.hero p { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 0 auto 36px; }
+.btn { background: linear-gradient(135deg, var(--gold), var(--primary)); color: #090D16; padding: 14px 30px; border-radius: 8px; text-decoration: none; font-weight: 800; display: inline-block; border: none; cursor: pointer; transition: 0.2s; }
+.services { padding: 50px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.card { background: var(--surface); padding: 32px; border-radius: 14px; border: 1px solid var(--border); }
+.card h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.25rem; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+.contact { padding: 55px 0; max-width: 620px; margin: 0 auto; }
+.contact-box { background: var(--surface); padding: 38px; border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.25); }
+.form-group { margin-bottom: 18px; }
+label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--muted); }
+input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #334155; background: #090D16; color: var(--text); font-size: 0.95rem; }
+#responseBox { margin-top: 20px; padding: 16px; border-radius: 8px; display: none; font-size: 0.95rem; }
+.success { background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #6ee7b7; }
+.error { background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
+footer { text-align: center; padding: 35px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; margin-top: 50px; }
