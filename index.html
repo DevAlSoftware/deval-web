@@ -3,64 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DEVAL | Ingeniería de Software, Cloud y Agentes de IA</title>
+    <title>DEVAL | Software Engineering &amp; AI</title>
+    <link rel="icon" type="image/png" href="assets/logo-deval.png">
     <style>
-        :root { --bg: #0b1120; --surface: #1e293b; --primary: #38bdf8; --accent: #818cf8; --text: #f8fafc; --muted: #94a3b8; }
+        :root {
+            --bg: #090D16;
+            --surface: #111827;
+            --primary: #38BDF8;
+            --gold: #EAB308;
+            --text: #F8FAFC;
+            --muted: #94A3B8;
+            --border: #1E293B;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
         body { background: var(--bg); color: var(--text); line-height: 1.6; }
         .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-        header { padding: 24px 0; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.75rem; font-weight: 800; letter-spacing: 1.5px; color: var(--primary); }
-        .hero { padding: 80px 0 60px; text-align: center; }
-        .badge { background: rgba(56, 189, 248, 0.1); color: var(--primary); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.3); }
-        .hero h1 { font-size: 2.8rem; margin-bottom: 20px; line-height: 1.2; max-width: 850px; margin-left: auto; margin-right: auto; }
-        .hero p { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 0 auto 35px; }
-        .btn { background: var(--primary); color: #0b1120; padding: 14px 30px; border-radius: 8px; text-decoration: none; font-weight: 700; display: inline-block; border: none; cursor: pointer; }
+        header { padding: 20px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+        .brand img { height: 54px; width: 54px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(234, 179, 8, 0.3); }
+        .brand-text { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; color: var(--text); }
+        .brand-text span { color: var(--primary); }
+        .hero { padding: 85px 0 65px; text-align: center; }
+        .badge { background: rgba(234, 179, 8, 0.1); color: var(--gold); padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-bottom: 22px; border: 1px solid rgba(234, 179, 8, 0.35); }
+        .hero h1 { font-size: 2.9rem; margin-bottom: 20px; line-height: 1.15; max-width: 860px; margin-left: auto; margin-right: auto; }
+        .hero p { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 0 auto 36px; }
+        .btn { background: linear-gradient(135deg, var(--gold), var(--primary)); color: #090D16; padding: 14px 30px; border-radius: 8px; text-decoration: none; font-weight: 800; display: inline-block; border: none; cursor: pointer; transition: 0.2s; }
+        .btn:hover { opacity: 0.92; transform: translateY(-1px); }
         .services { padding: 50px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-        .card { background: var(--surface); padding: 30px; border-radius: 14px; border: 1px solid #334155; }
-        .card h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.3rem; }
+        .card { background: var(--surface); padding: 32px; border-radius: 14px; border: 1px solid var(--border); transition: 0.2s; }
+        .card:hover { border-color: var(--primary); }
+        .card h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.25rem; }
         .card p { color: var(--muted); font-size: 0.95rem; }
-        .contact { padding: 50px 0; max-width: 620px; margin: 0 auto; }
-        .contact-box { background: var(--surface); padding: 36px; border-radius: 16px; border: 1px solid #334155; }
+        .contact { padding: 55px 0; max-width: 620px; margin: 0 auto; }
+        .contact-box { background: var(--surface); padding: 38px; border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.25); }
         .form-group { margin-bottom: 18px; }
         label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--muted); }
-        input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: var(--text); font-size: 0.95rem; }
+        input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #334155; background: #090D16; color: var(--text); font-size: 0.95rem; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
         #responseBox { margin-top: 20px; padding: 16px; border-radius: 8px; display: none; font-size: 0.95rem; }
         .success { background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #6ee7b7; }
         .error { background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
-        footer { text-align: center; padding: 35px 0; border-top: 1px solid #1e293b; color: var(--muted); font-size: 0.85rem; margin-top: 50px; }
+        footer { text-align: center; padding: 35px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; margin-top: 50px; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <div class="logo">DEVAL_</div>
+            <a href="#" class="brand">
+                <img src="assets/logo-deval.png" alt="DEVAL Software & AI Logo">
+                <span class="brand-text">DEV<span>AL</span></span>
+            </a>
             <a href="#contacto" class="btn">Cotizar Proyecto</a>
         </header>
+
         <section class="hero">
-            <span class="badge">Ingeniería de Software &amp; Inteligencia Artificial B2B</span>
-            <h1>Escalamos tu operación con Backend de Alto Rendimiento y Agentes de IA</h1>
-            <p>Diseñamos arquitecturas en la nube resilientes y flujos automatizados que eliminan cuellos de botella operativos y aceleran tus ventas.</p>
-            <a href="#servicios" class="btn">Conocer Soluciones</a>
+            <span class="badge">Software Engineering &amp; AI Solutions</span>
+            <h1>Arquitecturas Backend de Alto Rendimiento y Agentes de IA Empresariales</h1>
+            <p>Transformamos operaciones B2B mediante microservicios escalables en la nube y flujos inteligentes automatizados que multiplican la eficiencia de tu equipo.</p>
+            <a href="#servicios" class="btn">Explorar Soluciones</a>
         </section>
+
         <section id="servicios" class="services">
             <div class="card">
                 <h3>Agentes de IA Empresariales</h3>
-                <p>Asistentes inteligentes entrenados con el contexto de tu empresa para atención 24/7, calificación de leads y agendamiento automático.</p>
+                <p>Asistentes autónomos entrenados con la información de tu negocio para calificación de leads, soporte 24/7 y agendamiento comercial.</p>
             </div>
             <div class="card">
                 <h3>Automatización con n8n</h3>
-                <p>Conectamos tu CRM, WhatsApp, correo corporativo y bases de datos para que los procesos manuales operen en piloto automático.</p>
+                <p>Orquestamos tu CRM, WhatsApp, correo corporativo y bases de datos para eliminar tareas manuales repetitivas sin fricción.</p>
             </div>
             <div class="card">
-                <h3>Arquitectura Cloud &amp; Backend</h3>
-                <p>Desarrollo de microservicios seguros, escalables y desacoplados en Java y Spring Boot bajo estándares empresariales.</p>
+                <h3>Ingeniería Backend &amp; Cloud</h3>
+                <p>Desarrollo de APIs y microservicios resilientes bajo Arquitectura Hexagonal en Java y Spring Boot listos para escalar.</p>
             </div>
         </section>
+
         <section id="contacto" class="contact">
             <div class="contact-box">
                 <h2 style="margin-bottom: 8px; text-align: center;">Evalúa tu proyecto en tiempo real</h2>
-                <p style="color: var(--muted); text-align: center; margin-bottom: 24px; font-size: 0.9rem;">Nuestro motor inteligente analizará tu requerimiento al instante.</p>
+                <p style="color: var(--muted); text-align: center; margin-bottom: 24px; font-size: 0.9rem;">Nuestro motor de ingeniería analizará tu requerimiento y calculará un estimado base al instante.</p>
                 <form id="leadForm">
                     <div class="form-group">
                         <label>Nombre completo</label>
@@ -84,15 +105,19 @@
                     </div>
                     <div class="form-group">
                         <label>Describe brevemente tu necesidad</label>
-                        <textarea id="description" rows="3" required placeholder="Automatizar atención al cliente..."></textarea>
+                        <textarea id="description" rows="3" required placeholder="Automatizar atención al cliente y conectar con inventario..."></textarea>
                     </div>
                     <button type="submit" class="btn" style="width: 100%;">Enviar a Evaluación DEVAL</button>
                 </form>
                 <div id="responseBox"></div>
             </div>
         </section>
-        <footer>&copy; 2027 DEVAL (DevAl Software) &mdash; Medellín, Colombia.</footer>
+
+        <footer>
+            &copy; 2027 DEVAL (DevAl Software) &mdash; Medellín, Colombia. Software Engineering &amp; AI.
+        </footer>
     </div>
+
     <script>
         const N8N_WEBHOOK_URL = 'http://localhost:5678/webhook-test/deval-lead';
         document.getElementById('leadForm').addEventListener('submit', async (e) => {
@@ -100,9 +125,10 @@
             const box = document.getElementById('responseBox');
             box.style.display = 'block';
             box.className = '';
-            box.style.background = '#0f172a';
-            box.style.color = '#38bdf8';
+            box.style.background = '#090D16';
+            box.style.color = '#38BDF8';
             box.textContent = 'Conectando con el motor DEVAL...';
+
             const payload = {
                 clientName: document.getElementById('clientName').value,
                 companyName: document.getElementById('companyName').value,
@@ -110,6 +136,7 @@
                 serviceType: document.getElementById('serviceType').value,
                 description: document.getElementById('description').value
             };
+
             try {
                 const res = await fetch(N8N_WEBHOOK_URL, {
                     method: 'POST',
@@ -124,7 +151,7 @@
                 e.target.reset();
             } catch (err) {
                 box.className = 'error';
-                box.textContent = 'Error de conexión. Verifica que n8n esté en modo Execute y Java esté corriendo.';
+                box.textContent = 'Error de conexión. Verifica que n8n esté en modo Execute y Java esté encendido.';
             }
         });
     </script>
