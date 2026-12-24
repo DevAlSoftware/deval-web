@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVAL AI | Registro de Empresas SaaS</title>
+    <link rel="icon" type="image/png" href="assets/img/logo-deval.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .form-card { max-width: 620px; margin: 30px auto; background: var(--surface); padding: 30px; border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--primary); font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #090D16; color: var(--text); font-family: inherit; }
+        .alert-box { margin-top: 16px; padding: 14px; border-radius: 8px; display: none; font-size: 0.92rem; }
+        .alert-ok { background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #6ee7b7; }
+        .alert-err { background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="brand"><img src="assets/img/logo-deval.png" alt="DEVAL Logo"><span class="brand-text">DEV<span>AL</span></span></a>
+            <div style="display:flex; gap:10px;"><a href="demo.html" class="btn">Probar Simulador</a><a href="index.html" class="btn">Inicio</a></div>
+        </header>
+        <div class="form-card">
+            <span class="badge">Onboarding Multi-Nicho</span>
+            <h2 style="margin-top: 8px;">Registra tu Empresa en DEVAL AI</h2>
+            <p style="color: var(--muted); margin-bottom: 24px;">Conecta tu catálogo de Google Sheets y activa tu agente de ventas y agendamiento en segundos.</p>
+            <form id="tenantForm">
+                <div class="form-group"><label>Identificador Único (Slug sin espacios, ej: gym-titan)</label><input type="text" id="slug" placeholder="ej: gym-titan" required></div>
+                <div class="form-group"><label>Nombre Comercial del Negocio</label><input type="text" id="businessName" placeholder="ej: Gimnasio Titán Medellín" required></div>
+                <div class="form-group"><label>Sector / Modelo de Negocio</label><select id="nicheType" required><option value="SERVICES">Servicios / Citas (Clínicas, Gimnasios, Asesorías)</option><option value="RETAIL_CATALOG">Comercio / Catálogo (Ropa, Calzado, Tiendas)</option><option value="WAREHOUSE_B2B">Bodega / Distribuidora Mayorista</option><option value="MANUFACTURING">Manufactura / Pedidos a Medida</option></select></div>
+                <div class="form-group"><label>Correo Corporativo de Notificaciones</label><input type="email" id="contactEmail" placeholder="contacto@tuempresa.com" required></div>
+                <div class="form-group"><label>ID de tu Hoja de Cálculo (Google Sheets)</label><input type="text" id="googleSheetId" placeholder="Pega el ID entre /d/ y /edit de tu Sheet" required></div>
+                <div class="form-group"><label>Personalidad e Instrucciones del Agente</label><textarea id="systemPrompt" rows="3" placeholder="Ej: Eres el asesor comercial de Gimnasio Titán en Medellín." required></textarea></div>
+                <button type="submit" class="btn" style="width: 100%; padding: 14px; font-size: 1rem;">Activar Empresa en PostgreSQL</button>
+            </form>
+            <div id="feedback" class="alert-box"></div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('tenantForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const box = document.getElementById('feedback');
+            box.style.display = 'none';
+            const payload = {
+                slug: document.getElementById('slug').value.trim().toLowerCase(),
+                businessName: document.getElementById('businessName').value.trim(),
+                nicheType: document.getElementById('nicheType').value,
+                contactEmail: document.getElementById('contactEmail').value.trim(),
+                googleSheetId: document.getElementById('googleSheetId').value.trim(),
+                systemPrompt: document.getElementById('systemPrompt').value.trim(),
+                active: true
+            };
+            try {
+                const res = await fetch('http://localhost:8080/api/v1/platform/tenants', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Error al registrar la empresa');
+                box.className = 'alert-box alert-ok';
+                box.innerHTML = `✅ <b>¡Empresa activada con éxito!</b><br>ID PostgreSQL: <b>#${data.id}</b> | Slug: <b>${data.slug}</b><br><a href="demo.html?tenant=${data.slug}" style="color:#38BDF8; text-decoration:underline; display:inline-block; margin-top:8px;">��� Probar ahora el Agente IA de ${data.businessName}</a>`;
+                box.style.display = 'block';
+                e.target.reset();
+            } catch (err) {
+                box.className = 'alert-box alert-err';
+                box.textContent = '⚠️ ' + err.message;
+                box.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
